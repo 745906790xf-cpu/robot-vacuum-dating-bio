@@ -22,7 +22,8 @@ DEFAULT_OUTPUT_PATH = "/output/entry.txt"
 
 
 def validate(line: str) -> None:
-    """Guard the competition rules: 1-160 chars, not only whitespace.
+    """Guard the competition rules: 1-160 chars, not only whitespace,
+    and a single line (no newline or carriage return).
 
     Raises ValueError on any violation so a bad line can never be
     written out silently; the entry is rejected instead.
@@ -33,6 +34,8 @@ def validate(line: str) -> None:
         raise ValueError(f"line must be 1-160 characters, got {len(line)}")
     if not line.strip():
         raise ValueError("line must not be only whitespace")
+    if "\n" in line or "\r" in line:
+        raise ValueError("line must be a single line (no newline or carriage return)")
 
 
 def main() -> None:
